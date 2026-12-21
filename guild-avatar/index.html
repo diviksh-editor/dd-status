@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0E10">
+<title>Guild — 01 Clay</title>
+<style>
+  html,body{margin:0;height:100%;background:#0E0E10;}
+  body{display:flex;align-items:center;justify-content:center;
+       font:13px/1.4 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+       color:#6f6058;-webkit-font-smoothing:antialiased;}
+  .wrap{width:min(100vw,100vh);max-width:1024px;padding:0;text-align:center;}
+  video{display:block;width:100%;height:auto;background:#0E0E10;}
+  .cap{margin:6px 0 18px;letter-spacing:.08em;text-transform:uppercase;font-size:11px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <video id="v" autoplay muted loop playsinline preload="auto"
+         disablepictureinpicture disableremoteplayback
+         src="guild-clay-loop.mp4"></video>
+  <div class="cap">Guild · 01 Clay</div>
+</div>
+<script>
+  var v=document.getElementById('v');
+  var p=v.play(); if(p&&p.catch){p.catch(function(){});}
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){v.play().catch(function(){});} });
+</script>
+</body>
+</html>
