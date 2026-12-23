@@ -687,9 +687,27 @@ body { padding-bottom: 190px; }
     });
   }
 
+  /* drop service cards that no longer apply (Cloudflare Workers AI: he has no account) */
+  function stripNotNeeded(html) {
+    try {
+      var doc = new DOMParser().parseFromString('<div id="r">' + html + '</div>', 'text/html');
+      var cards = doc.querySelectorAll('.svc');
+      var removed = 0;
+      Array.prototype.forEach.call(cards, function (el) {
+        var t = (el.textContent || '').toLowerCase();
+        if (t.indexOf('cloudflare') > -1 || t.indexOf('workers ai') > -1 || t.indexOf('dash.cloudflare.com') > -1) {
+          if (el.parentNode) { el.parentNode.removeChild(el); removed++; }
+        }
+      });
+      var r = doc.getElementById('r');
+      return r ? r.innerHTML : html;
+    } catch (e) { return html; }
+  }
+  window.__stripNotNeeded = stripNotNeeded;
+
   function show(html) {
     var app = document.getElementById('app');
-    app.innerHTML = html;
+    app.innerHTML = stripNotNeeded(html);
     app.hidden = false;
     document.getElementById('actions').hidden = false;
     document.getElementById('lock').hidden = true;
